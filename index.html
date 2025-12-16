@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michigan 7th Grade Social Studies Question Database</title>
+    <style>
+        /* General Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e9ecef 0%, #d8e1e7 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        /* Header and Controls */
+        .header {
+            background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin-bottom: 5px;
+            font-size: 2.5em;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .control-group label {
+            margin-right: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        input[type="text"], select {
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1em;
+            flex-grow: 1;
+            min-width: 150px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background-color: #e63946;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c9333f;
+        }
+
+        /* Question List */
+        .question-list {
+            padding: 30px;
+            display: grid;
+            gap: 20px;
+        }
+        
+        .unit-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .unit-section h2 {
+            border-bottom: 2px solid #a8dadc;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: #1d3557;
+        }
+
+        .standard-group {
+            border-left: 4px solid #a8dadc;
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .standard-group h3 {
+            color: #457b9d;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .question-card {
+            display: flex;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f1faee;
+            border-radius: 6px;
+            transition: background-color 0.15s, box-shadow 0.15s;
+        }
+
+        .question-card:hover {
+            background-color: #e0f2f1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .question-content {
+            flex-grow: 1;
+            padding-right: 15px;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        
+        .options-list {
+            list-style: none;
+            font-size: 0.9em;
+            color: #555;
+            padding-left: 15px;
+            margin-bottom: 8px;
+        }
+        
+        .answer-key {
+            margin-top: 5px;
+            font-weight: bold;
+            color: #e63946;
+            font-size: 0.9em;
+        }
+
+        .question-check-container {
+            flex-shrink: 0;
+            padding-left: 15px;
+            border-left: 1px solid #a8dadc;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-check {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .count-badge {
+            margin-left: 10px;
+            padding: 5px 10px;
+            background: #a8dadc;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #1d3557;
+        }
+        
+        /* Analysis Section */
+        #analysisSection {
+            background: #fff3cd; /* Light warning color */
+            border-top: 2px solid #ffc107;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        #analysisSection h2 {
+            color: #856404;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ffc107;
+            padding-bottom: 10px;
+        }
+
+        #lowRepresentationList {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        #lowRepresentationList li {
+            background: #ffeeba;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ffc107;
+            font-size: 1em;
+        }
+        
+        #lowRepresentationList span {
+            font-weight: bold;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Michigan 7th Grade Social Studies Question Bank</h1>
+            <p>Select questions, then click the button to copy to your clipboard for easy pasting into a spreadsheet.</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group" style="flex-grow: 3;">
+                <label for="searchBox">Search:</label>
+                <input type="text" id="searchBox" placeholder="Type to search questions or answers..." onkeyup="filterQuestions()">
+            </div>
+            
+            <div class="control-group" style="flex-grow: 2;">
+                <label for="unitFilter">Filter Unit:</label>
+                <select id="unitFilter" onchange="filterQuestions()">
+                    </select>
+            </div>
+            
+            <div class="control-group" style="flex-grow: 1; min-width: 150px;">
+                <label for="selectAll">Select All Visible:</label>
+                <input type="checkbox" id="selectAll" onclick="selectAllVisible(this.checked)">
+            </div>
+
+            <button class="btn btn-primary" onclick="copySelectedToClipboard()">
+                Copy <span id="selectedCount" class="count-badge">0</span> Questions to Spreadsheet (CSV)
+            </button>
+        </div>
+
+        <div id="questionList" class="question-list">
+            <p style="text-align: center; color: #6c757d;">Loading questions...</p>
+        </div>
+
+        <div id="analysisSection">
+            <h2>Standard Representation Analysis (Standards Needing a Boost)</h2>
+            <p>The following standards have **fewer than 3 questions** and may need more content added:</p>
+            <ul id="lowRepresentationList">
+                </ul>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure for the Entire Curriculum
+        const database = {
+            units: [
+                {
+                    id: 'unit1',
+                    title: 'UNIT 1: Paleolithic & Neolithic Age (Prehistory)',
+                    standards: [
+                        { code: '7-W1.1.1', name: 'Describe the adaptation of early humans...', questions: [
+                            { id: 'q1_1', text: 'Which describes a way that early hunter-gatherers got food?', options: ['A) They used chickens to lay eggs', 'B) They used tools to kill animals', 'C) They grew seeds and nuts', 'D) They grew crops on farms'], answer: 'B) They used tools to kill animals', standard: '7-W1.1.1' },
+                            { id: 'q1_2', text: 'Person who gets food from hunting animals and gathering fruits, berries, nuts, and vegetables from wild plants.', options: ['A) Archaeologist', 'B) Hunter-gatherer', 'C) Rancher', 'D) Farmer'], answer: 'B) Hunter-gatherer', standard: '7-W1.1.1' },
+                            { id: 'q1_3', text: 'What does the word "migrate" mean?', options: ['A) To move from one place to another', 'B) To hunt for food', 'C) A dwelling that people lived in', 'D) A pain in a person\'s head'], answer: 'A) To move from one place to another', standard: '7-W1.1.1' },
+                            { id: 'q1_4', text: 'The time before people invented systems of writing (Term to Match)', options: [], answer: 'Prehistory', standard: '7-W1.1.1' },
+                            { id: 'q1_5', text: 'What is the term for the belief that spirits fill the natural world?', options: ['A) humanism', 'B) animism', 'C) naturalism', 'D) spiritualism'], answer: 'B) animism', standard: '7-W1.1.1' },
+                        ]},
+                        { code: '7-W1.1.2', name: 'Explain developments in technology including the discovery and use of fire and creation of tools', questions: [
+                            { id: 'q1_6', text: 'The Old Stone Age ending in 12,000 B.C.E.; typified by use of crude stone tools and hunting and gathering for subsistence. (Term to Match)', options: [], answer: 'Paleolithic Age', standard: '7-W1.1.2' },
+                            { id: 'q1_7', text: 'What technology did the early people find that helped them move out to other climate areas?', options: ['A) Fire', 'B) Rocks', 'C) Computers', 'D) Water'], answer: 'A) Fire', standard: '7-W1.1.2' },
+                            { id: 'q1_8', text: 'What is an artifact?', options: ['A) an imprint of a plant from long ago', 'B) an object made or used by humans', 'C) the remains of a person from long ago', 'D) a food prepared or eaten by humans'], answer: 'B) an object made or used by humans', standard: '7-W1.1.2' },
+                        ]},
+                        { code: '7-W2.1.1', name: 'Explain the significance of the Neolithic (Agricultural) Revolution...', questions: [
+                            { id: 'q1_9', text: 'The New Stone Age between 8000 and 5000 B.C.E.; period in which adaptation of sedentary agriculture occurred... (Term to Match)', options: [], answer: 'Neolithic Age', standard: '7-W2.1.1' },
+                            { id: 'q1_10', text: 'Why did people domesticate plants?', options: ['A) They were more flavorful', 'B) They made it easier to migrate', 'C) They wanted to live in a variety of environments', 'D) They were a reliable food supply'], answer: 'D) They were a reliable food supply', standard: '7-W2.1.1' },
+                            { id: 'q1_11', text: 'What can you do with domesticated animals?', options: ['A) Hunt them for food', 'B) Study their origins', 'C) Use them for work', 'D) Watch them hunt'], answer: 'C) Use them for work', standard: '7-W2.1.1' },
+                            { id: 'q1_12', text: 'What happens during a revolution?', options: ['A) Life changes some', 'B) Life does not change', 'C) Life changes a little', 'D) Life changes completely'], answer: 'D) Life changes completely', standard: '7-W2.1.1' },
+                        ]},
+                        { code: '7-W2.1.2', name: 'Explain the relationship between the development of agriculture and the emergence of specialization', questions: [
+                            { id: 'q1_13', text: 'The development of skills in a specific kind of work (Term to Match)', options: [], answer: 'Specialization', standard: '7-W2.1.2' },
+                            { id: 'q1_14', text: 'Specialization includes people who', options: ['A) Grow all their own food', 'B) Are very good at one skill', 'C) Speak one language very well', 'D) Can solve almost any problem'], answer: 'B) Are very good at one skill', standard: '7-W2.1.2' },
+                        ]}
+                    ]
+                },
+                // Unit 2, 3, 5, 6 questions are kept from the previous version for structural integrity
+                { id: 'unit2', title: 'UNIT 2: Mesopotamia & Ancient Empires', standards: [
+                    { code: '7-W2.2.1', name: 'Describe the defining characteristics of civilization...', questions: [
+                        { id: 'q2_1', text: 'Which best defines a civilization?', options: ['A) A community with cities, government, and specialized workers', 'B) A community ruled by customs and a council to settle disputes', 'C) A community built on farming instead of hunting and gathering', 'D) A community that has many different social classes'], answer: 'A) A community with cities, government, and specialized workers', standard: '7-W2.2.1' },
+                        { id: 'q2_2', text: 'A society with cities, a central government, job specialization, and social classes (Term to Match)', options: [], answer: 'Civilization', standard: '7-W2.2.1' },
+                        { id: 'q2_3', text: 'What happens in a community\'s economy?', options: ['A) Enough goods are produced for a small number of people to survive', 'B) Hunters, gatherers, and farmers produce everything', 'C) Services produce goods and store them for later use', 'D) Goods and services are produced and distributed'], answer: 'D) Goods and services are produced and distributed', standard: '7-W2.2.1' },
+                        { id: 'q2_6', text: 'Which shape could you use to describe the structure of social classes in early civilizations?', options: ['A) circle', 'B) pyramid', 'C) square', 'D) triangle'], answer: 'B) pyramid', standard: '7-W2.2.1' },
+                    ]},
+                    { code: '7-W2.1.4', name: 'Explain why Sumer is considered the world\'s first civilization...', questions: [
+                        { id: 'q2_7', text: 'Sumer is important in world history because it was', options: ['A) The world\'s first civilization', 'B) Where human beings evolved', 'C) Where the first fishing villages developed', 'D) The world\'s largest empire'], answer: 'A) The world\'s first civilization', standard: '7-W2.1.4' },
+                        { id: 'q2_8', text: 'The term Mesopotamia refers to land between', options: ['A) Sumer and Egypt', 'B) Uruk and Ur', 'C) The Arabian peninsula and the Sinai peninsula', 'D) The Tigris and Euphrates rivers'], answer: 'D) The Tigris and Euphrates rivers', standard: '7-W2.1.4' },
+                    ]},
+                    { code: '7-W2.2.2', name: 'Analyze the significance of writing systems including cuneiform...', questions: [
+                        { id: 'q2_10', text: 'In cuneiform, Sumerian scribes used what to represent words, sounds, or ideas?', options: ['A) The first alphabet', 'B) Numbers', 'C) Wedge-shaped symbols', 'D) Simple pictures'], answer: 'C) Wedge-shaped symbols', standard: '7-W2.2.2' },
+                    ]},
+                    { code: '7-W3.1.6', name: 'Examine the importance of Phoenician trade and the development of the alphabet', questions: [
+                        { id: 'q2_15', text: 'The Phoenician alphabet was based on', options: ['A) syllables', 'B) words', 'C) vowels', 'D) sounds'], answer: 'D) sounds', standard: '7-W3.1.6' },
+                        { id: 'q2_16', text: 'The goods made and shipped by Phoenicians to other lands are called', options: ['A) tribute', 'B) resources', 'C) exports', 'D) imports'], answer: 'C) exports', standard: '7-W3.1.6' },
+                    ]},
+                ]},
+                { id: 'unit3', title: 'UNIT 3: Ancient Egypt & Kush', standards: [
+                    { code: '7-W2.2.5', name: 'Explain how the annual flooding of the Nile River created the conditions...', questions: [
+                        { id: 'q3_1', text: 'The soil of the Nile River Valley is best described as', options: ['A) Fertile', 'B) Dry', 'C) Rocky', 'D) Barren'], answer: 'A) Fertile', standard: '7-W2.2.5' },
+                        { id: 'q3_2', text: 'Egypt\'s Black Land was caused by', options: ['A) The damming of the Nile River', 'B) Pollution created by farmers', 'C) The deserts surrounding the Nile', 'D) Yearly flooding of the Nile'], answer: 'D) Yearly flooding of the Nile', standard: '7-W2.2.5' },
+                    ]},
+                    { code: '7-W2.2.6', name: 'Describe the social structure of ancient Egypt and explain the role of different social classes', questions: [
+                        { id: 'q3_5', text: 'In ancient Egypt, those responsible for using hieroglyphics to record important information... were called', options: ['A) Artisans', 'B) Bureaucrats', 'C) Pharaohs', 'D) Scribes'], answer: 'D) Scribes', standard: '7-W2.2.6' },
+                    ]},
+                    { code: '7-W2.2.7', name: 'Analyze the significance of hieroglyphics and the invention of papyrus', questions: [
+                        { id: 'q3_7', text: 'For what was papyrus used?', options: ['A) building coffins', 'B) making clay', 'C) ink', 'D) making paper'], answer: 'D) making paper', standard: '7-W2.2.7' },
+                        { id: 'q3_8', text: 'The purpose of tomb paintings was to', options: ['A) provide the buried person with the objects shown', 'B) illustrate how much wealth the buried person had possessed', 'C) tell the story of the buried person’s life', 'D) create a beautiful resting place for the dead'], answer: 'A) provide the buried person with the objects shown', standard: '7-W2.2.7' },
+                    ]},
+                    { code: '7-W2.2.9', name: 'Describe the relationship between Egypt and Kush and the effects of cultural diffusion', questions: [
+                        { id: 'q3_11', text: 'Because there was less land to farm in Kush than in Egypt,', options: ['A) Kushites were more motivated to trade', 'B) many Kushites moved to Egypt', 'C) Kushites became accomplished sailors on the Nile', 'D) Kushites sold their surplus grain to Egypt'], answer: 'A) Kushites were more motivated to trade', standard: '7-W2.2.9' },
+                        { id: 'q3_12', text: 'What effect did continued trade with Egypt have on Kush civilization?', options: ['A) Kushites adopted many of the elements of Egyptian culture', 'B) Kushites learned to navigate the Nile River', 'C) Kushites stopped trading with other African kingdoms', 'D) Kushites wanted to leave their country and move to Egypt'], answer: 'A) Kushites adopted many of the elements of Egyptian culture', standard: '7-W2.2.9' },
+                    ]}
+                ]},
+                {
+                    id: 'unit4',
+                    title: 'UNIT 4: Ancient Greece',
+                    standards: [
+                        {
+                            code: '7-W3.1.1',
+                            name: 'Explain how the geography of ancient Greece led to the development of city-states (polis)',
+                            questions: [
+                                { id: 'q4_1', text: 'Which feature of Greece’s geography explains the ancient Greeks’ need for trade?', options: ['A. The mountainous landscape', 'B. The dry summer climate', 'C. The location along the seacoast', 'D. The location along the boundary between Asia and Europe'], answer: 'A. The mountainous landscape', standard: '7-W3.1.1' },
+                                { id: 'q4_2', text: 'Which of the following was a result of the independent spirit of the early Greeks?', options: ['A. Numerous attempts to unite Greece under one government', 'B. Frequent wars between city-states', 'C. Heavy trade between city-states', 'D. Increased efforts to establish Greek colonies overseas'], answer: 'B. Frequent wars between city-states', standard: '7-W3.1.1' },
+                                { id: 'q4_3', text: 'What did city-states have that other cities did not?', options: ['A. Large marketplaces', 'B. Impressive acropolises', 'C. Independent governments', 'D. Mountain barriers'], answer: 'C. Independent governments', standard: '7-W3.1.1' },
+                                { id: 'q4_4', text: 'Which sentence best describes the relationship between the Minoans and Mycenaeans?', options: ['A. The Minoans defeated the Mycenaeans.', 'B. Minoan culture was influenced by the Mycenaeans.', 'C. Mycenaean culture was influenced by the Minoans.', 'D. The Mycenaeans defeated the Minoans.'], answer: 'C. Mycenaean culture was influenced by the Minoans.', standard: '7-W3.1.1' },
+                                { id: 'q4_5', text: 'In ancient Greece, the most important reason for migration was', options: ['A. A desire for glory.', 'B. Overpopulation.', 'C. A wish to escape tyranny.', 'D. Foreign invasion.'], answer: 'B. Overpopulation.', standard: '7-W3.1.1' },
+                                { id: 'q4_6', text: 'How Did Ancient Greece\'s Geography Affect Its Civilization? (Short Answer)', options: [], answer: 'The mountainous terrain separated Greek communities, encouraging the formation of independent city-states (polis) rather than one unified country. The long coastline forced them to rely on the sea for trade and resources.', standard: '7-W3.1.1' },
+                            ]
+                        },
+                        {
+                            code: '7-W3.1.2',
+                            name: 'Explain the development of democracy in Athens and compare it with other forms of government in ancient Greece (oligarchy, tyranny)',
+                            questions: [
+                                { id: 'q4_7', text: 'Who benefited the most from the oligarchies that governed many ancient Greek city-states?', options: ['A. Wealthy people', 'B. Tyrants', 'C. Citizens', 'D. Small farmers'], answer: 'A. Wealthy people', standard: '7-W3.1.2' },
+                                { id: 'q4_8', text: 'How did government in Sparta differ from government in Athens?', options: ['A. Sparta\'s citizens had a weaker role in their government.', 'B. Sparta had a smaller council than Athens.', 'C. The council had less power in Sparta than it did in Athens.', 'D. Women were citizens in Sparta but not in Athens.'], answer: 'A. Sparta\'s citizens had a weaker role in their government.', standard: '7-W3.1.2' },
+                                { id: 'q4_9', text: 'How did Athenian democracy differ from most modern democracies?', options: ['A. The government of Athens had three branches.', 'B. Athenian democracy was a direct democracy.', 'C. Athenians believed in the ideal of rule by the people.', 'D. Athens’ citizens voted.'], answer: 'B. Athenian democracy was a direct democracy.', standard: '7-W3.1.2' },
+                                { id: 'q4_10', text: 'Which of the following statements best explains why direct democracy worked in ancient Athens?', options: ['A. The council controlled the work of the assembly.', 'B. People were paid to take part in the government.', 'C. The city-state\'s population of citizens was small.', 'D. Free people could vote and hold office.'], answer: 'C. The city-state\'s population of citizens was small.', standard: '7-W3.1.2' },
+                                { id: 'q4_11', text: 'Which was the most important political body in ancient Athens?', options: ['A. The jury', 'B. The court system', 'C. The assembly', 'D. The boule'], answer: 'C. The assembly', standard: '7-W3.1.2' },
+                                { id: 'q4_12', text: 'In Greek city-state governments, voting was open to', options: ['A. Free men born in that city-state.', 'B. All men born in that city-state.', 'C. All adults born in that city-state.', 'D. All free men, regardless of birth.'], answer: 'A. Free men born in that city-state.', standard: '7-W3.1.2' },
+                                { id: 'q4_13', text: 'Which group of Athenians most likely opposed the introduction of democracy?', options: ['A. The rich', 'B. The tyrants', 'C. Women', 'D. Slaves'], answer: 'A. The rich', standard: '7-W3.1.2' },
+                            ]
+                        },
+                        {
+                            code: '7-W3.2.1',
+                            name: 'Describe the causes and effects of the Peloponnesian War and its impact on Greek civilization',
+                            questions: [
+                                { id: 'q4_14', text: 'Which development eventually led to the Peloponnesian War?', options: ['A. Creation of the Peloponnesian League and the Delian League', 'B. Rivalry between Athens and Sparta for power in Greece', 'C. Athens\' jealousy over Persian support of Sparta', 'D. Persian attacks on Greek colonies in Ionia'], answer: 'B. Rivalry between Athens and Sparta for power in Greece', standard: '7-W3.2.1' },
+                                { id: 'q4_15', text: 'The most important reason for the formation of the Peloponnesian League was', options: ['A. The threat posed by democracy in Athens.', 'B. A desire to compete with Athens for control of trade.', 'C. A desire to conquer Athens and seize its riches.', 'D. The threat posed by the power of Athens.'], answer: 'D. The threat posed by the power of Athens.', standard: '7-W3.2.1' },
+                                { id: 'q4_16', text: 'Which group(s) resented Athens’ growing power after the Second Persian War?', options: ['A. Sparta, members of the Peloponnesian League, and other members of the Delian League', 'B. Only Sparta and members of the Peloponnesian League', 'C. Only Sparta and other members of the Delian League', 'D. Only Sparta'], answer: 'A. Sparta, members of the Peloponnesian League, and other members of the Delian League', standard: '7-W3.2.1' },
+                                { id: 'q4_17', text: 'The most important long-term effect of the Peloponnesian War was', options: ['A. The victory of Athens.', 'B. Spartan control of Greece.', 'C. The eventual conquest of Greece by Macedonia.', 'D. The collapse of the Delian League.'], answer: 'C. The eventual conquest of Greece by Macedonia.', standard: '7-W3.2.1' },
+                            ]
+                        },
+                        {
+                            code: '7-W3.2.2',
+                            name: 'Describe the achievements and characteristics of the Hellenistic Period (including its lasting legacy)',
+                            questions: [
+                                { id: 'q4_18', text: 'Which ruler was most responsible for uniting Greece?', options: ['A. Alexander the Great', 'B. Pericles', 'C. King Philip', 'D. Xerxes'], answer: 'C. King Philip', standard: '7-W3.2.2' },
+                                { id: 'q4_19', text: 'What were some of the effects of Alexander the Great’s conquests?', options: ['A. Greek culture was spread far beyond Greece.', 'B. Greece was united for the first time in its history.', 'C. Persia was liberated from Egyptian control.', 'D. Alexandria became a less powerful city.'], answer: 'A. Greek culture was spread far beyond Greece.', standard: '7-W3.2.2' },
+                                { id: 'q4_20', text: 'The Parthenon is considered the finest example of ancient Greek architecture because of its', options: ['A. Strange and imaginative proportions.', 'B. Colored marbles.', 'C. Enormous size.', 'D. Balance and harmony of parts.'], answer: 'D. Balance and harmony of parts.', standard: '7-W3.2.2' },
+                                { id: 'q4_21', text: 'How Has American Society Been Influenced by Ancient Greece? (Short Answer)', options: [], answer: 'American society has been influenced by Ancient Greece through: 1) Democracy/Voting systems; 2) Architectural styles (columns, domes); 3) Philosophy (logic, reason); 4) Olympic Games.', standard: '7-W3.2.2' },
+                            ]
+                        },
+                        {
+                            code: '7-W3.2.3',
+                            name: 'Analyze the cultural and social differences between Athens and Sparta.',
+                            questions: [
+                                { id: 'q4_22', text: 'How was life in Sparta different from life in Athens?', options: ['A. Spartans feared change, while Athenians valued new ideas.', 'B. Athens relied on conquest and slavery to obtain food, while Sparta relied on trade.', 'C. Spartan women stayed at home, while Athenian women worked outside the home.', 'D. Athens had a large army'], answer: 'A. Spartans feared change, while Athenians valued new ideas.', standard: '7-W3.2.3' },
+                                { id: 'q4_23', text: 'Which group of ancient Greek women had greater freedom?', options: ['A. Slave women', 'B. Athenian women', 'C. Metic women', 'D. Spartan women'], answer: 'D. Spartan women', standard: '7-W3.2.3' },
+                                { id: 'q4_24', text: 'On a given day, how were Spartan boys most likely to spend their time?', options: ['A. Spear throwing', 'B. Having meals with their families', 'C. Studying Greek philosophy', 'D. Playing games just for fun'], answer: 'A. Spear throwing', standard: '7-W3.2.3' },
+                                { id: 'q4_25', text: 'In what area did Sparta differ most from Athens?', options: ['A. The role of the city\'s assembly', 'B. The city\'s economic basis', 'C. The city\'s overall military strength', 'D. The exclusion of women from politics'], answer: 'C. The city\'s overall military strength', standard: '7-W3.2.3' },
+                                { id: 'q4_26', text: 'Which of the following were tasks done by Spartan ephors?', options: ['A. Took care of the day-to-day operation of the government', 'B. Elected the members of the assembly and the council', 'C. made sure soldiers had sharpened weapons', 'D. managed the military and trained young boys to be soldiers'], answer: 'A. Took care of the day-to-day operation of the government', standard: '7-W3.2.3' },
+                                { id: 'q4_27', text: 'Why did metics not have the full rights of citizens?', options: ['A. They were artisans.', 'B. They were aristocrats.', 'C. They were merchants.', 'D. They were foreigners.'], answer: 'D. They were foreigners.', standard: '7-W3.2.3' },
+                            ]
+                        },
+                        {
+                            code: '7-W3.2.4',
+                            name: 'Identify Greek religious beliefs and practices.',
+                            questions: [
+                                { id: 'q4_28', text: 'According to the ancient Greeks’ beliefs, where did most of their major gods live?', options: ['A. In caves deep underground', 'B. In the sea', 'C. On Mount Olympus', 'D. At Delphi on Mount Parnassus'], answer: 'C. On Mount Olympus', standard: '7-W3.2.4' },
+                            ]
+                        }
+                    ]
+                },
+                { id: 'unit5', title: 'UNIT 5: Ancient Rome', standards: [
+                    { code: '7-W3.1.1', name: 'Describe the government structure of the Roman Republic and explain the role of different institutions', questions: [
+                        { id: 'q5_1', text: 'Who could vote in the Roman republic?', options: ['A) All Romans over age 18', 'B) All adult male citizens', 'C) Patricians only', 'D) Plebeians only'], answer: 'B) All adult male citizens', standard: '7-W3.1.1' },
+                        { id: 'q5_6', text: 'What does the U.S. government share in common with the ancient government of the Roman republic?', options: ['A) direct democracy', 'B) equal voting rights', 'C) aediles and fasces', 'D) separation of powers'], answer: 'D) separation of powers', standard: '7-W3.1.1' },
+                        { id: 'q5_7', text: 'Explain what a veto was and how it worked in the Roman republic. (Short Answer)', options: [], answer: 'The veto was the power held by the two Consuls and, critically, by the Tribunes of the Plebs. It allowed them to block a law or a government action that they found harmful or unjust to their respective groups.', standard: '7-W3.1.1' },
+                    ]},
+                    { code: '7-W3.2.3', name: 'Analyze the causes of the Roman Republic\'s decline and the rise of the Roman Empire', questions: [
+                        { id: 'q5_13', text: 'How did life change for Rome’s poor as landowners and employers brought in more slaves as cheap labor?', options: ['A) Jobs became easier to find', 'B) There was more land to farm', 'C) Relationships with landowners improved', 'D) Farmers were forced to seek jobs in the city'], answer: 'D) Farmers were forced to seek jobs in the city', standard: '7-W3.2.3' },
+                        { id: 'q5_14', text: 'Rome’s first civil war began as the result of conflict between', options: ['A) rival military leaders', 'B) patricians and plebeians', 'C) Rome and Carthage', 'D) the poor and the wealthy'], answer: 'A) rival military leaders', standard: '7-W3.2.3' },
+                    ]},
+                    { code: '7-W3.2.4', name: 'Describe the Roman military, expansion, and key geographical factors', questions: [
+                        { id: 'q5_22', text: 'Why was Rome easier to unite than Greece?', options: ['A) It had more fertile farmland', 'B) It had less mountainous terrain', 'C) It had easier access to the seas', 'D) It had fewer rivers'], answer: 'B) It had less mountainous terrain', standard: '7-W3.2.4' },
+                        { id: 'q5_23', text: 'Rome’s location gave it a natural advantage because', options: ['A) It was far from the Adriatic Sea', 'B) It was located high in the Apennines', 'C) It could not be attacked by seagoing ships', 'D) Its hills were surrounded by marshes'], answer: 'C) It could not be attacked by seagoing ships', standard: '7-W3.2.4' },
+                    ]},
+                ]},
+                { id: 'unit6', title: 'UNIT 6: Ancient India (Indus Valley, Mauryan, Gupta)', standards: [
+                    { code: '7-W2.1.3', name: 'Examine the characteristics of the Indus Valley Civilization (Mohenjo-Daro/Harappa)', questions: [
+                        { id: 'q6_1', text: 'What is the Indian subcontinent?', options: ['A. A river system in South Asia', 'B. A large landmass separated from the rest of the continent', 'C. A civilization that developed in the Indus Valley', 'D. A region in Africa known for its ancient civilizations'], answer: 'B) A large landmass separated from the rest of the continent', standard: '7-W2.1.3' },
+                        { id: 'q6_4', text: 'Why do the Indus Valley civilization politics, religion, and history remain a mystery?', options: ['A. The civilization left no written records or historical artifacts', 'B. The language of the civilization has not yet been deciphered', 'C. Invasion and destruction of cities erased much of the evidence', 'D. The civilization disappeared abruptly, leaving few clues behind'], answer: 'B) The language of the civilization has not yet been deciphered', standard: '7-W2.1.3' },
+                    ]},
+                    { code: '7-W3.1.2', name: 'Explain how Chandragupta founded and consolidated the Maurya Empire (India)...', questions: [
+                        { id: 'q6_5', text: 'How did Chandragupta start the Maurya empire and make it grow?', options: ['A. By defeating the Greeks in northwestern India', 'B. By conquering the kingdom of Kalinga', 'C. By forming alliances with neighboring states', 'D. By implementing a strong bureaucracy'], answer: 'A) By defeating the Greeks in northwestern India', standard: '7-W3.1.2' },
+                        { id: 'q6_7', text: 'Which religion did Asoka promote throughout India?', options: ['A) Hinduism', 'B) Jainism', 'C) Buddhism', 'D) Christianity'], answer: 'C) Buddhism', standard: '7-W3.1.2' },
+                        { id: 'q6_8', text: 'What was one of Asoka\'s greatest achievements?', options: ['A) Building the Taj Mahal', 'B) Promoting education', 'C) Establishing the Gupta Empire', 'D) Introducing the caste system'], answer: 'B) Promoting education', standard: '7-W3.1.2' },
+                    ]}
+                ]},
+                {
+                    id: 'unit7',
+                    title: 'UNIT 7: Ancient China (Shang, Zhou, Qin, Han)',
+                    standards: [
+                        { code: '7-W2.1.1', name: 'Identify the major dynasties and explain their role in maintaining power and continuity.', questions: [
+                            { id: 'q7_1', text: 'China\'s early governments were run by a _________ or "ruling family"', options: ['Monarchy', 'Dynasty', 'Emperor', 'Dictatorship'], answer: 'Dynasty', standard: '7-W2.1.1' },
+                            { id: 'q7_2', text: 'The Qin ruler believed that the title of "king" was too small for someone of his power, so he declared himself as the first __________', options: ['Dictator', 'President', 'Emperor', 'Monarch'], answer: 'Emperor', standard: '7-W2.1.1' },
+                            { id: 'q7_3', text: 'True or False: The earliest written records from China were Oracle Bones from the Shang dynasty.', options: ['True', 'False'], answer: 'True', standard: '7-W2.1.1' },
+                            { id: 'q7_5', text: 'Chinese rulers believed that they had Heaven\'s support to rule. They called this right to rule the Mandate of Heaven. (True or False)', options: ['True', 'False'], answer: 'True', standard: '7-W2.1.1' },
+                        ]},
+                        { code: '7-W3.2.1', name: 'Explain the major philosophical and religious traditions of ancient China (Confucianism, Daoism, Legalism, Buddhism)', questions: [
+                            { id: 'q7_10', text: 'This philosophy is centered around 5 key relationships in society.', options: ['Daoism', 'Legalism', 'Confucianism', 'Standardization'], answer: 'Confucianism', standard: '7-W3.2.1' },
+                            { id: 'q7_11', text: 'This ancient Chinese way of life emphasizes a simple and natural existence, focusing on balance between good and evil (also known as Yin and Yang).', options: ['Daoism', 'Legalism', 'Confucianism', 'Standardization'], answer: 'Daoism', standard: '7-W3.2.1' },
+                            { id: 'q7_12', text: 'Which of the five relationships was the most important in Chinese culture?', options: ['Parent to child', 'Ruler to subject', 'Sibling to sibling', 'Husband to wife'], answer: 'Parent to child', standard: '7-W3.2.1' },
+                            { id: 'q7_13', text: 'The devotion of children to their parents is called', options: ['Filial Piety', 'Dynasty', 'Confucianism', 'Daoism'], answer: 'Filial Piety', standard: '7-W3.2.1' },
+                        ]},
+                        { code: '7-W3.2.2', name: 'Analyze key trade, military, and economic achievements.', questions: [
+                            { id: 'q7_16', text: 'What is standardization?', options: ['Setting rules to make them easier', 'Setting rules to make them harder', 'Setting rules to make them more similar', 'Setting rules to make them more different'], answer: 'Setting rules to make them more similar', standard: '7-W3.2.2' },
+                            { id: 'q7_17', text: 'Which major world religion was spread through trade in China?', options: ['Buddhism', 'Islam', 'Judaism', 'Hinduism'], answer: 'Buddhism', standard: '7-W3.2.2' },
+                            { id: 'q7_19', text: 'This man wrote The Art of War, which is a classic text on military strategy. (Matching)', options: ['Shi Huangdi', 'Laozi', 'Sun Tzu', 'Liu Bang'], answer: 'Sun Tzu', standard: '7-W3.2.2' },
+                        ]},
+                        { code: '7-W2.2.1', name: 'Understand the role of geography and cultural isolation.', questions: [
+                            { id: 'q7_20', text: 'True or False: China\'s physical barriers such as the Taklimakan and Gobi deserts as well as the Himalayan mountains led to China largely living in isolation.', options: ['True', 'False'], answer: 'True', standard: '7-W2.2.1' },
+                        ]}
+                    ]
+                }
+            ]
+        };
+        
+        // --- Global Question Map (for quick lookup by ID) ---
+        let allQuestions = {};
+        let standardsMap = {};
+
+        database.units.forEach(unit => {
+            unit.standards.forEach(standard => {
+                // Populate standards map for analysis
+                if (!standardsMap[standard.code]) {
+                    standardsMap[standard.code] = {
+                        name: standard.name,
+                        count: 0,
+                        unit: unit.title
+                    };
+                }
+
+                standard.questions.forEach(q => {
+                    allQuestions[q.id] = {...q, unitTitle: unit.title};
+                    standardsMap[standard.code].count++;
+                });
+            });
+        });
+
+        // --- Core Functions ---
+
+        function init() {
+            populateUnitFilter();
+            loadData();
+            updateCounter();
+            analyzeStandards(); // Run analysis on load
+        }
+
+        function populateUnitFilter() {
+            const filter = document.getElementById('unitFilter');
+            filter.innerHTML = '<option value="all">All Units</option>';
+            database.units.forEach(unit => {
+                const option = document.createElement('option');
+                option.value = unit.id;
+                option.textContent = unit.title;
+                filter.appendChild(option);
+            });
+        }
+
+        function renderQuestion(q, unitTitle) {
+            const isShortAnswer = q.options.length === 0;
+            
+            let optionsHtml = '';
+            if (isShortAnswer) {
+                optionsHtml = '<p style="font-style: italic; color: #999;">(Short Answer / Term Match / Essay Prompt)</p>';
+            } else {
+                // Render Multiple Choice/T/F/Matching options
+                optionsHtml = `<ol class="options-list">${q.options.map((opt, index) => {
+                    const prefix = (index < 4) ? ['A', 'B', 'C', 'D'][index] + ') ' : '';
+                    return `<li>${prefix}${opt.replace(/^[A-Z]\)\s/, '')}</li>`; // Clean up pre-existing prefixes if needed
+                }).join('')}</ol>`;
+            }
+
+
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.setAttribute('data-unit', unitTitle);
+            card.setAttribute('data-standard', q.standard);
+            card.setAttribute('data-keywords', `${q.text} ${q.answer} ${q.options.join(' ')} ${q.standard} ${unitTitle}`.toLowerCase());
+            
+            card.innerHTML = `
+                <div class="question-content">
+                    <p class="question-text">${q.text} <span style="font-weight: normal; color: #999;">(Standard: ${q.standard})</span></p>
+                    ${optionsHtml}
+                    <div class="answer-key">Correct Answer: ${q.answer}</div>
+                </div>
+                <div class="question-check-container">
+                    <input type="checkbox" class="question-check" id="${q.id}" value="${q.id}" onchange="updateCounter()">
+                </div>
+            `;
+            return card;
+        }
+
+        function loadData() {
+            const list = document.getElementById('questionList');
+            list.innerHTML = '';
+
+            database.units.forEach(unit => {
+                const unitSection = document.createElement('div');
+                unitSection.className = 'unit-section';
+                unitSection.id = unit.id;
+                unitSection.innerHTML = `<h2>${unit.title}</h2>`;
+
+                let unitHasContent = false;
+                
+                unit.standards.forEach(standard => {
+                    const standardGroup = document.createElement('div');
+                    standardGroup.className = 'standard-group';
+                    standardGroup.id = `${unit.id}-${standard.code}`;
+                    standardGroup.innerHTML = `<h3>${standard.code}: ${standard.name}</h3>`;
+                    
+                    let standardHasContent = false;
+
+                    standard.questions.forEach(q => {
+                        const qCard = renderQuestion(q, unit.title);
+                        standardGroup.appendChild(qCard);
+                        standardHasContent = true;
+                    });
+                    
+                    if (standardHasContent) {
+                        unitSection.appendChild(standardGroup);
+                        unitHasContent = true;
+                    }
+                });
+                
+                if (unitHasContent) {
+                    list.appendChild(unitSection);
+                }
+            });
+        }
+
+        function filterQuestions() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const selectedUnit = document.getElementById('unitFilter').value;
+            const allCards = document.querySelectorAll('.question-card');
+            const units = document.querySelectorAll('.unit-section');
+            const standards = document.querySelectorAll('.standard-group');
+
+            // 1. Filter Questions
+            allCards.forEach(card => {
+                const matchesSearch = card.getAttribute('data-keywords').includes(searchTerm);
+                
+                card.style.display = matchesSearch ? 'flex' : 'none';
+            });
+
+            // 2. Hide/Show Standards and Units based on selected filter and visible questions
+            standards.forEach(std => std.style.display = 'none');
+            units.forEach(unit => unit.style.display = 'none');
+            
+            document.querySelectorAll('.question-card[style*="flex"]').forEach(card => {
+                const parentStandard = card.closest('.standard-group');
+                const parentUnit = card.closest('.unit-section');
+
+                const unitMatchesFilter = selectedUnit === 'all' || parentUnit.id === selectedUnit;
+
+                if (unitMatchesFilter) {
+                    parentStandard.style.display = 'block';
+                    parentUnit.style.display = 'block';
+                }
+            });
+
+            document.getElementById('selectAll').checked = false;
+            updateCounter();
+        }
+
+        function selectAllVisible(checked) {
+            document.querySelectorAll('.question-card').forEach(card => {
+                const checkbox = card.querySelector('.question-check');
+                if (card.style.display === 'flex') {
+                    checkbox.checked = checked;
+                }
+            });
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const count = document.querySelectorAll('.question-check:checked').length;
+            document.getElementById('selectedCount').textContent = count;
+        }
+        
+        function analyzeStandards() {
+            const threshold = 3;
+            const lowList = document.getElementById('lowRepresentationList');
+            lowList.innerHTML = '';
+            
+            // Convert standardsMap to an array of standards that are below the threshold
+            const lowStandards = Object.keys(standardsMap)
+                .map(code => ({ code, ...standardsMap[code] }))
+                .filter(s => s.count < threshold)
+                .sort((a, b) => a.count - b.count); // Sort by count ascending
+
+            if (lowStandards.length === 0) {
+                lowList.innerHTML = '<li>All standards have 3 or more questions!</li>';
+                return;
+            }
+
+            lowStandards.forEach(s => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${s.code}</span> (${s.unit}): "${s.name}" - Only ${s.count} question(s).`;
+                lowList.appendChild(li);
+            });
+        }
+
+
+        // --- Spreadsheet Export Function ---
+        function copySelectedToClipboard() {
+            const selectedCheckboxes = Array.from(document.querySelectorAll('.question-check:checked'));
+            
+            if (selectedCheckboxes.length === 0) {
+                alert('Please select at least one question to copy.');
+                return;
+            }
+
+            // CSV Header
+            let csvContent = "Question ID,Unit,Standard Code,Question Text,Options,Correct Answer\n";
+
+            selectedCheckboxes.forEach(checkbox => {
+                const q = allQuestions[checkbox.value];
+
+                // Sanitize text fields for CSV (handle commas/quotes)
+                // Replaces double quotes with two double quotes, wraps string in double quotes.
+                const sanitize = (text) => `"${String(text).replace(/"/g, '""').replace(/\n/g, ' ')}"`;
+                
+                // Format options: remove A) B) C) etc. and join with a pipe.
+                const optionsString = q.options.length > 0 
+                    ? q.options.map(opt => opt.replace(/^[A-D]\)\s*/, '')).join(' | ') 
+                    : 'N/A';
+
+                csvContent += [
+                    q.id,
+                    sanitize(q.unitTitle),
+                    q.standard,
+                    sanitize(q.text),
+                    sanitize(optionsString),
+                    sanitize(q.answer)
+                ].join(',') + '\n';
+            });
+
+            // Use the Clipboard API
+            navigator.clipboard.writeText(csvContent).then(() => {
+                alert(`Successfully copied ${selectedCheckboxes.length} questions to the clipboard!\n\nOpen a spreadsheet (like Google Sheets) and Paste (Ctrl+V or Cmd+V).`);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+                alert('Error copying to clipboard. Your browser might not support this feature or you may need to grant clipboard permissions.');
+            });
+        }
+
+        // Start application
+        init();
+    </script>
+</body>
+</html>
